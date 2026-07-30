@@ -34,7 +34,7 @@ public class Player : MonoBehaviour, IInitializable, IDisposable
         if (eventData.AxisDirection.x != 0)
         {
             Vector3 velocity = _rigidbody.linearVelocity;
-            velocity.x = eventData.AxisDirection.x * _speed * Time.deltaTime * 5;
+            velocity.x = eventData.AxisDirection.x * _speed * Time.deltaTime * 10;
             _rigidbody.linearVelocity = velocity;
 
             if(eventData.AxisDirection.x > 0)
