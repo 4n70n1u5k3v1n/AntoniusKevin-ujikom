@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1a366ed725b2854e8f0b7e582036c0c, type: 3}
   m_Name: Dog
   m_EditorClassIdentifier: 
-  _mesh: {fileID: 3607624133899820685, guid: f2a692896c260094baf33bcee2f79d97, type: 3}
+  _mesh: {fileID: 2784305675789702889, guid: 96591954812cdf44f901c1af34783d78, type: 3}
   _plusScore: 1
   _minusScore: -3
-  _speed: 250
+  _speed: 300
