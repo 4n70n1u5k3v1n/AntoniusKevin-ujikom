@@ -3,6 +3,27 @@ using UnityEngine;
 public class AnimalBehaviour : MonoBehaviour
 {
     [SerializeField] private Animal _animal;
+    private Rigidbody _rigidbody;
+    
+    private void Start()
+    {
+        _rigidbody = GetComponent<Rigidbody>();
+
+        //Vector3 velocity = _rigidbody.linearVelocity;
+        //velocity.z = -.1f * _animal.Speed;
+        //velocity.y = 0;
+        //velocity.x = 0;
+        //_rigidbody.linearVelocity = velocity;
+    }
+
+    private void Update()
+    {
+        Vector3 velocity = _rigidbody.linearVelocity;
+        velocity.z = -.03f * _animal.Speed;
+        velocity.y = 0;
+        velocity.x = 0;
+        _rigidbody.linearVelocity = velocity;
+    }
 
     private void OnCollisionEnter(Collision collision)
     {
@@ -10,7 +31,7 @@ public class AnimalBehaviour : MonoBehaviour
         {
             DestroyAnimal(true);
         }
-        else if (collision.gameObject.CompareTag("Wall")) ;
+        else if (collision.gameObject.CompareTag("Wall"))
         {
             DestroyAnimal(false);
         }
@@ -29,5 +50,7 @@ public class AnimalBehaviour : MonoBehaviour
         }
 
         Destroy(gameObject);
+
+        Debug.Log("Destroy");
     }
 }

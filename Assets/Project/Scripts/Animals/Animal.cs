@@ -10,7 +10,7 @@ public class Animal : ScriptableObject
     [SerializeField] private int _speed;
 
     public GameObject Mesh => _mesh;
-    public int plusScore => _plusScore;
-    public int minusScore => _minusScore;
-    public int speed => _speed;
+    public int PlusScore => _plusScore;
+    public int MinusScore => _minusScore;
+    public int Speed => _speed;
 }

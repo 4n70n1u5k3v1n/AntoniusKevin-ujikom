@@ -22,10 +22,10 @@ public class SpawnAnimal : MonoBehaviour
 
     private void Spawn()
     {
-        float x = Random.Range(_minSpawn.position.x, _maxSpawn.position.x);
+        float x = Random.Range(_minSpawn.position.x + 0.1f, _maxSpawn.position.x);
         Vector3 spawnPoint = new Vector3(x, _maxSpawn.position.y, _maxSpawn.position.z);
 
-        int animalIndex = Random.Range(0, _animalList.Length - 1);
+        int animalIndex = Random.Range(0, _animalList.Length);
 
         Instantiate(_animalList[animalIndex].Mesh, spawnPoint, _maxSpawn.rotation);
     }
