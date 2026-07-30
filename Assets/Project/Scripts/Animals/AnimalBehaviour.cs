@@ -8,12 +8,6 @@ public class AnimalBehaviour : MonoBehaviour
     private void Start()
     {
         _rigidbody = GetComponent<Rigidbody>();
-
-        //Vector3 velocity = _rigidbody.linearVelocity;
-        //velocity.z = -.1f * _animal.Speed;
-        //velocity.y = 0;
-        //velocity.x = 0;
-        //_rigidbody.linearVelocity = velocity;
     }
 
     private void Update()
@@ -29,6 +23,7 @@ public class AnimalBehaviour : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Food"))
         {
+            Debug.Log("Dead");
             DestroyAnimal(true);
         }
         else if (collision.gameObject.CompareTag("Wall"))
@@ -41,11 +36,11 @@ public class AnimalBehaviour : MonoBehaviour
     {
         if (!isDead)
         {
-            // event to minus score
+            GameContext.SceneEvents.Publish(new MinusScoreEvent(_animal.MinusScore));
         }
         else
         {
-            // event to add score 
+            GameContext.SceneEvents.Publish(new AddScoreEvent(_animal.PlusScore));
             // activete vfx
         }
 

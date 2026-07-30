@@ -6,20 +6,22 @@ public class Player : MonoBehaviour, IInitializable, IDisposable
     private Rigidbody _rigidbody;
     [SerializeField] private int _speed;
     [SerializeField] private Animator _animator;
+    [SerializeField] private GameObject _foodPrefab;
+    [SerializeField] private Transform _foodSpawn;
 
 
     public void Initialize()
     {
         GameContext.SceneEvents.Subscribe<StrafeEvent>(Strafe);
         //GameContext.SceneEvents.Subscribe<PauseMenuEvent>();
-        //GameContext.SceneEvents.Subscribe<ThrowEvent>();
+        GameContext.SceneEvents.Subscribe<ThrowEvent>(Throw);
     }
 
     public void Dispose()
     {
         GameContext.SceneEvents.Unsubscribe<StrafeEvent>(Strafe);
         //GameContext.SceneEvents.Unsubscribe<PauseMenuEvent>();
-        //GameContext.SceneEvents.Unsubscribe<ThrowEvent>();
+        GameContext.SceneEvents.Unsubscribe<ThrowEvent>(Throw);
     }
 
     private void Start()
@@ -55,10 +57,9 @@ public class Player : MonoBehaviour, IInitializable, IDisposable
         }
     }
 
-    public void StrafeRight(StrafeRightEvent eventData)
+    public void Throw(ThrowEvent eventData)
     {
-        Vector3 velocity = _rigidbody.linearVelocity;
-        velocity.x = .1f * _speed;
-        _rigidbody.linearVelocity = velocity;
+        Instantiate(_foodPrefab, _foodSpawn);
+        _animator.SetTrigger("Throw");
     }
 }
